@@ -1,0 +1,326 @@
+/* =========================================================
+   BETA版的BEITA — 去模板化层
+   只覆盖 Firefly 的默认观感，不动它的功能
+   ========================================================= */
+
+:root {
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+/* ---------- 首页「此刻」条 ---------- */
+.beita-now {
+  margin-bottom: 1rem;
+  padding: 1.15rem 1.35rem 1.1rem;
+  border: 1px solid var(--line-color);
+  border-radius: var(--radius-large);
+  background: var(--card-bg);
+  box-shadow: 0 18px 40px -34px rgba(0, 0, 0, 0.55);
+}
+
+.beita-now-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--line-color);
+}
+
+.beita-mono {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.beita-now-more {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--content-meta);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.beita-now-more:hover { color: var(--primary); }
+
+.beita-now-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 0.9rem;
+}
+
+.beita-now-item { padding: 0 1.1rem; border-left: 1px solid var(--line-color); }
+.beita-now-item:first-child { padding-left: 0; border-left: 0; }
+.beita-now-item:last-child { padding-right: 0; }
+.beita-now-item p {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.85;
+  color: var(--content-meta);
+}
+
+@media (max-width: 767px) {
+  .beita-now { padding: 1rem; }
+  .beita-now-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+  .beita-now-item { padding: 0.7rem 0 0; border-left: 0; border-top: 1px dashed var(--line-color); }
+  .beita-now-item:first-child { padding-top: 0; border-top: 0; }
+}
+
+/* ---------- 分类栏：从胶囊改成下划线 ---------- */
+#category-bar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 0.55rem !important;
+}
+#category-bar .category-pill {
+  border-radius: 6px !important;
+  background: transparent !important;
+}
+#category-bar .category-pill[data-active] {
+  color: var(--primary) !important;
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+#category-bar .pill-count {
+  background: color-mix(in oklab, var(--primary) 14%, transparent) !important;
+  color: var(--primary) !important;
+}
+
+/* ---------- 文章卡片：编号、左侧细线与轻抬升 ---------- */
+#post-list-container { counter-reset: beita-post; }
+#post-list-container .post-card-item {
+  counter-increment: beita-post;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s;
+}
+#post-list-container .post-card-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+  opacity: 0.45;
+  z-index: 3;
+}
+#post-list-container .post-card-item::after {
+  content: "NO." counter(beita-post, decimal-leading-zero);
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  color: var(--primary);
+  opacity: 0.7;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+#post-list-container .post-card-item:hover::after {
+  content: "READ ↗";
+  opacity: 1;
+  transform: translateX(2px);
+}
+#post-list-container .post-card-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 46px -34px rgba(0, 0, 0, 0.65), inset 0 2px 0 var(--primary);
+}
+
+/* ---------- Uiverse 式按钮扫光 ---------- */
+.btn-regular {
+  position: relative;
+  overflow: hidden;
+}
+.btn-regular::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.btn-regular:hover::after { left: 145%; }
+
+/* 横幅圆形链接：轻抬升与光环 */
+.banner-link {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s;
+}
+.banner-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 55%, transparent), 0 10px 30px -16px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- 横幅标题：换成宋体，减少模板感 ---------- */
+.banner-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-shadow: 0 6px 34px rgba(0, 0, 0, 0.5);
+}
+
+.banner-post-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 文章正文：更接近独立小志 ---------- */
+.markdown-content {
+  counter-reset: beita-section;
+  max-width: 46rem;
+  margin-inline: auto;
+  font-size: 1.06rem;
+  line-height: 2.1;
+  letter-spacing: 0.01em;
+}
+.markdown-content p {
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+.markdown-content > p:first-of-type {
+  font-size: 1.08em;
+}
+.markdown-content h2,
+.markdown-content h3 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.005em;
+}
+.markdown-content h2 {
+  counter-increment: beita-section;
+  margin-top: 2.7em;
+  padding-bottom: 0.42em;
+  border-bottom: 1px dashed var(--line-color);
+}
+.markdown-content h2::before {
+  content: counter(beita-section, decimal-leading-zero) " / ";
+  font-family: var(--font-mono);
+  font-size: 0.58em;
+  letter-spacing: 0.06em;
+  vertical-align: 0.28em;
+  color: var(--primary);
+}
+.markdown-content h3 {
+  margin-top: 2em;
+}
+.markdown-content h3::before {
+  content: "— ";
+  color: var(--primary);
+  opacity: 0.7;
+}
+.markdown-content > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.2em;
+  line-height: 0.84;
+  padding: 0.1em 0.14em 0 0;
+  color: var(--primary);
+}
+.markdown-content blockquote {
+  border-left: 3px solid var(--primary);
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in oklab, var(--primary) 8%, transparent);
+  padding: 0.9em 1.15em;
+  font-size: 0.96em;
+}
+.markdown-content blockquote p:last-child { margin-bottom: 0; }
+.markdown-content a {
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  transition: border-color 0.2s, color 0.2s;
+}
+.markdown-content a:hover {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+}
+.markdown-content strong {
+  color: var(--tw-prose-bold, var(--deep-text));
+  background: linear-gradient(transparent 64%, color-mix(in oklab, var(--primary) 18%, transparent) 64%);
+  padding: 0 0.08em;
+}
+.markdown-content li::marker { color: var(--primary); }
+.markdown-content hr {
+  border: 0;
+  border-top: 1px dashed var(--line-color);
+  margin: 2.6em 0;
+}
+.markdown-content figure { margin: 2em 0; }
+.markdown-content figure img {
+  border-radius: 12px;
+  border: 1px solid var(--line-color);
+}
+.markdown-content figcaption {
+  margin-top: 0.55em;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--content-meta);
+}
+.markdown-content table {
+  width: 100%;
+  font-size: 0.88em;
+  border-collapse: collapse;
+}
+.markdown-content th {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  border-bottom: 1px solid var(--line-color);
+}
+.markdown-content td { border-bottom: 1px dashed var(--line-color); }
+.markdown-content .footnotes {
+  margin-top: 3.2em;
+  padding-top: 1em;
+  border-top: 1px dashed var(--line-color);
+  font-size: 0.8em;
+  line-height: 1.85;
+  color: var(--content-meta);
+}
+.markdown-content .footnotes::before {
+  content: "NOTES";
+  display: block;
+  margin-bottom: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  color: var(--primary);
+}
+
+/* ---------- 浅色模式下降低对比，避免刺眼 ---------- */
+:root:not(.dark) .beita-now {
+  box-shadow: 0 18px 40px -36px rgba(40, 60, 70, 0.35);
+}
+
+/* ---------- 暗色正文对比度修正 ---------- */
+/* Firefly 的 --deep-text 在暗色下仍是深色，正文不能直接用它 */
+:root.dark .markdown-content {
+  --tw-prose-body: #d9e3f0;
+  --tw-prose-bold: #ffffff;
+  --tw-prose-headings: #f4f8fd;
+  --tw-prose-quotes: #e7eef8;
+  --tw-prose-captions: #9fb1c8;
+  --tw-prose-counters: #9fb1c8;
+  --tw-prose-bullets: #7ee7d8;
+  --tw-prose-hr: rgba(255, 255, 255, 0.16);
+  --tw-prose-th-borders: rgba(255, 255, 255, 0.22);
+  --tw-prose-td-borders: rgba(255, 255, 255, 0.12);
+  color: var(--tw-prose-body);
+}
+:root.dark .markdown-content blockquote {
+  color: var(--tw-prose-quotes);
+}
+:root.dark .markdown-content > p,
+:root.dark .markdown-content li {
+  color: var(--tw-prose-body);
+}
