@@ -2,8 +2,7 @@ import type { CommentConfig } from "../types/commentConfig";
 
 export const commentConfig: CommentConfig = {
 	// 评论系统类型: none, twikoo, waline, giscus, disqus, artalk，默认为none，即不启用评论系统
-	// 填好下面的 Giscus 参数后，把 "none" 改成 "giscus" 即可启用
-	type: "none",
+	type: "giscus",
 
 	//twikoo评论系统配置
 	twikoo: {
@@ -54,14 +53,14 @@ export const commentConfig: CommentConfig = {
 
 	//giscus评论系统配置
 	giscus: {
-		// 设置 Giscus 评论系统仓库（改成你自己的公开仓库）
-		repo: "YOUR_GITHUB_NAME/beita-blog",
-		// 设置 Giscus 评论系统仓库ID（从 giscus.app 复制）
-		repoId: "R_kgDOxxxxxxx",
-		// 设置 Giscus 评论系统分类（建议 Announcements）
+		// 设置 Giscus 评论系统仓库
+		repo: "wocwang/beita-blog",
+		// 设置 Giscus 评论系统仓库ID
+		repoId: "R_kgDOWQOaMA",
+		// 设置 Giscus 评论系统分类
 		category: "Announcements",
-		// 获取 Giscus 评论系统分类ID（从 giscus.app 复制）
-		categoryId: "DIC_kwDOxxxxxxx",
+		// 获取 Giscus 评论系统分类ID
+		categoryId: "DIC_kwDOWQOaMM4DNQ3b",
 		// 获取 Giscus 评论系统映射方式
 		mapping: "pathname",
 		// 获取 Giscus 评论系统严格模式
